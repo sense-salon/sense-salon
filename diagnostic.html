@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SENSE AI | تشخيص الشعر الذكي</title>
+  <link rel="icon" type="image/jpeg" href="./IMG_9701.jpeg" />
+  <link rel="apple-touch-icon" href="./IMG_9701.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080808;
+      --card: #121212;
+      --card-2: #191919;
+      --gold: #d4af37;
+      --gold-light: #f3d678;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --border: rgba(212, 175, 55, 0.28);
+      --text: #f5f5f5;
+      --muted: #a6a6a6;
+      --danger: #ff5c5c;
+      --whatsapp: #25d366;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #1b160a 0%, var(--bg) 45%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px 14px 48px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+      padding-top: 6px;
+    }
+
+    .brand-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      letter-spacing: 3px;
+      background: linear-gradient(135deg, #fff1b8, var(--gold), #a67c00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+      margin-top: 2px;
+    }
+
+    .badge-ai {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--gold-soft);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #ddd;
+      margin-bottom: 6px;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .toggles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .toggle-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 13px;
+      user-select: none;
+    }
+
+    .toggle-box input {
+      accent-color: var(--gold);
+      width: 17px;
+      height: 17px;
+    }
+
+    .camera-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: none;
+      margin-bottom: 12px;
+    }
+
+    .camera-wrap.active { display: block; }
+
+    #cameraVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), var(--gold), transparent);
+      box-shadow: 0 0 18px var(--gold);
+      display: none;
+      animation: scanMove 1.8s infinite ease-in-out;
+    }
+
+    .scan-line.scanning { display: block; }
+
+    @keyframes scanMove {
+      0% { top: 8%; }
+      50% { top: 90%; }
+      100% { top: 8%; }
+    }
+
+    .scan-status {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 130px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #000;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #041d0d;
+      width: 100%;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .thumbs {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .thumb-item {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--gold);
+    }
+
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .thumb-remove {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.78);
+      color: #fff;
+      border: none;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    .loader {
+      display: none;
+      text-align: center;
+      padding: 28px 14px;
+    }
+
+    .loader.active { display: block; }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 3px solid rgba(212, 175, 55, 0.2);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .error-box {
+      display: none;
+      background: rgba(255, 92, 92, 0.12);
+      border: 1px solid var(--danger);
+      color: #ffb3b3;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    #resultSection { display: none; }
+
+    .booking-pill {
+      display: inline-block;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .res-block {
+      background: var(--card-2);
+      border-right: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 11px;
+    }
+
+    .res-label {
+      font-size: 12px;
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .res-text {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #f0f0f0;
+    }
+
+    .disclaimer {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+      margin: 14px 0;
+    }
+
+    .footer-link {
+      display: block;
+      text-align: center;
+      margin-top: 18px;
+      color: var(--gold-light);
+      font-size: 13px;
+      text-decoration: none;
+      opacity: 0.85;
+    }
+
+    #storyCanvas { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand-title" id="brandTitle">SENSE</div>
+      <div class="brand-sub">BEAUTY SALON • AI HAIR DIAGNOSTIC</div>
+      <div class="badge-ai">✨ تشخيص الشعر بالذكاء الاصطناعي</div>
+    </header>
+
+    <div id="errorBox" class="error-box"></div>
+
+    <div id="formSection">
+      <div class="card">
+        <div class="section-title">📸 1. فحص الشعر بالكاميرا اللايف أو الصور</div>
+
+        <div class="camera-wrap" id="cameraWrap">
+          <video id="cameraVideo" autoplay playsinline muted></video>
+          <div class="scan-line" id="scanLine"></div>
+          <div class="scan-status" id="scanStatus">وجّهي الكاميرا على شعرك في إضاءة واضحة</div>
+        </div>
+
+        <div class="btn-row" id="cameraControlsClosed">
+          <button type="button" class="btn btn-gold" id="openCameraBtn">🎥 فتح الكاميرا اللايف</button>
+          <button type="button" class="btn btn-outline" id="uploadTriggerBtn">🖼️ رفع صور من الموبايل</button>
+          <input type="file" id="fileInput" accept="image/*" multiple style="display:none" />
+        </div>
+
+        <div class="btn-row" id="cameraControlsOpen" style="display:none;">
+          <button type="button" class="btn btn-gold" id="startScanBtn">✨ ابدأ المسح الذكي (3 لقطات)</button>
+          <button type="button" class="btn btn-outline" id="switchCamBtn">🔄 قلب الكاميرا</button>
+          <button type="button" class="btn btn-outline" id="closeCamBtn">✖️ إغلاق</button>
+        </div>
+
+        <div class="thumbs" id="thumbsContainer"></div>
+        <p class="hint">
+          يمكنك التقاط حتى 3 صور واضحة للشعر (الأطراف والجذور). الصور تُستخدم للتحليل اللحظي فقط ولا يتم نشرها أبداً.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="section-title">📝 2. بياناتك وهدفك من الجلسة</div>
+
+        <label for="customerName">الاسم *</label>
+        <input type="text" id="customerName" placeholder="اكتبي اسمك هنا" />
+
+        <label for="customerPhone">رقم الموبايل (واتساب) *</label>
+        <input type="tel" id="customerPhone" placeholder="01xxxxxxxxx" />
+
+        <label for="branch">الفرع الأقرب ليكي</label>
+        <select id="branch">
+          <option value="فرع المهندسين">فرع المهندسين</option>
+          <option value="فرع الشيخ زايد">فرع الشيخ زايد</option>
+        </select>
+
+        <label for="userNotes">اوصفيلنا حالة شعرك أو اللي مضايقك فيه</label>
+        <textarea id="userNotes" placeholder="مثلاً: شعري فيه هيشان وجفاف في الأطراف، أو سبق صبغه وعايزة ترميم ولمعان..."></textarea>
+
+        <label for="desiredColor">لو حابة تصبغي شعرك، إيه اللون اللي في بالك؟ (اختياري)</label>
+        <input type="text" id="desiredColor" placeholder="مثلاً: أشقر رمادي، بني شوكولاتة، كراميل..." />
+
+        <div class="toggles">
+          <label class="toggle-box">
+            <input type="checkbox" id="wantExtensions" />
+            <span>مهتمة بتركيب الشعر (Extensions)</span>
+          </label>
+          <label class="toggle-box">
+            <input type="checkbox" id="wantProducts" checked />
+            <span>روتين L'Oréal و Kérastase</span>
+          </label>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-gold" id="analyzeBtn" style="width:100%; padding:15px; font-size:16px;">
+        ✨ ابدأ التشخيص الذكي الآن
+      </button>
+    </div>
+
+    <div id="loaderSection" class="card loader">
+      <div class="spinner"></div>
+      <div style="font-weight:700; color:var(--gold-light); font-size:16px;">جاري تحليل شعرك بذكاء SENSE AI...</div>
+      <div class="hint">ثواني بسيطة وهنجهزلك التقرير الكامل وترشيح الخبير</div>
+    </div>
+
+    <div id="resultSection" class="card">
+      <div style="text-align:center;">
+        <div class="booking-pill" id="bookingBadge">رقم التشخيص: #--</div>
+      </div>
+
+      <div class="res-block">
+        <div class="res-label">🔍 حالة الشعر</div>
+        <div class="res-text" id="resCondition"></div>
+      </div>
+
+      <div class="res-block">
+        <div class="res-label">👑 الخدمة الأنسب ليكي في الصالون</div>
+        <div class="res-text" id="resService" style="font-weight:700; color:var(--gold-light);"></div>
+      </div>
+
+      <div class="res-block" id="extBlock" style="display:none;">
+        <div class="res-label">💇‍♀️ ترشيح تركيب الشعر (Extensions)</div>
+        <div class="res-text" id="resExtensions"></div>
+      </div>
+
+      <div class="res-block" id="prodBlock" style="display:none;">
+        <div class="res-label">🧴 روتين العناية المقترح (L'Oréal & Kérastase)</div>
+        <div class="res-text" id="resProducts"></div>
+      </div>
+
+      <div class="res-block" id="dyeBlock" style="display:none;">
+        <div class="res-label">🎨 درجة ورقم الصبغة المقترحة</div>
+        <div class="res-text" id="resDye"></div>
+      </div>
+
+      <p class="disclaimer">
+        ⚠️ هذا التقرير هو ترشيح تجميلي مبدئي بالذكاء الاصطناعي وليس تشخيصاً طبياً، ويقوم خبير الصالون بتأكيد الخطة الأنسب عند الفحص على الطبيعة.
+      </p>
+
+      <div class="btn-row" style="flex-direction:column;">
+        <button type="button" class="btn btn-whatsapp" id="whatsappBtn">💬 احجزي الجلسة الآن على واتساب</button>
+        <button type="button" class="btn btn-gold" id="shareCardBtn">📲 تحميل / مشاركة كارت التشخيص (Story)</button>
+        <button type="button" class="btn btn-outline" id="restartBtn">🔄 إجراء تشخيص جديد</button>
+      </div>
+    </div>
+
+    <a href="index.html" class="footer-link">← العودة إلى كارت الولاء وخدمات الصالون</a>
+  </div>
+
+  <canvas id="storyCanvas" width="1080" height="1920"></canvas>
+
+  <script>
+    const ENDPOINT_URL = "https://asvdlhjfpekoivbsucbl.supabase.co/functions/v1/analyze-hair";
+    const urlParams = new URLSearchParams(window.location.search);
+    const SALON_ID = urlParams.get("salon") || "sense-salon";
+
+    let capturedFrames = [];
+    let stream = null;
+    let facingMode = "user";
+    let lastApiResponse = null;
+
+    const cameraWrap = document.getElementById("cameraWrap");
+    const cameraVideo = document.getElementById("cameraVideo");
+    const scanLine = document.getElementById("scanLine");
+    const scanStatus = document.getElementById("scanStatus");
+    const controlsClosed = document.getElementById("cameraControlsClosed");
+    const controlsOpen = document.getElementById("cameraControlsOpen");
+    const thumbsContainer = document.getElementById("thumbsContainer");
+    const errorBox = document.getElementById("errorBox");
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function hideError() {
+      errorBox.style.display = "none";
+    }
+
+    function isValidValue(val) {
+      if (!val) return false;
+      if (typeof val === "string") {
+        const clean = val.trim().toLowerCase();
+        return clean !== "" && clean !== "null" && clean !== "none";
+      }
+      return true;
+    }
+
+    function renderThumbs() {
+      thumbsContainer.innerHTML = "";
+      capturedFrames.forEach((src, idx) => {
+        const div = document.createElement("div");
+        div.className = "thumb-item";
+        div.innerHTML = `<img src="${src}" alt="frame"/><button class="thumb-remove" data-i="${idx}">×</button>`;
+        thumbsContainer.appendChild(div);
+      });
+      thumbsContainer.querySelectorAll(".thumb-remove").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          capturedFrames.splice(Number(btn.dataset.i), 1);
+          renderThumbs();
+        });
+      });
+    }
+
+    async function startCamera() {
+      hideError();
+      stopCamera();
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: facingMode, width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false,
+        });
+        cameraVideo.srcObject = stream;
+        cameraWrap.classList.add("active");
+        controlsClosed.style.display = "none";
+        controlsOpen.style.display = "flex";
+      } catch (e) {
+        showError("تعذر فتح الكاميرا. تأكدي من السماح بالوصول للكاميرا أو استخدمي خيار رفع الصور من الموبايل.");
+      }
+    }
+
+    function stopCamera() {
+      if (stream) {
+        stream.getTracks().forEach((t) => t.stop());
+        stream = null;
+      }
+      cameraWrap.classList.remove("active");
+      scanLine.classList.remove("scanning");
+      controlsOpen.style.display = "none";
+      controlsClosed.style.display = "flex";
+    }
+
+    function captureFrameFromVideo() {
+      const canvas = document.createElement("canvas");
+      const maxDim = 768;
+      let w = cameraVideo.videoWidth || 640;
+      let h = cameraVideo.videoHeight || 480;
+      if (w > maxDim || h > maxDim) {
+        const ratio = Math.min(maxDim / w, maxDim / h);
+        w = Math.round(w * ratio);
+        h = Math.round(h * ratio);
+      }
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(cameraVideo, 0, 0, w, h);
+      return canvas.toDataURL("image/jpeg", 0.72);
+    }
+
+    document.getElementById("openCameraBtn").addEventListener("click", startCamera);
+    document.getElementById("closeCamBtn").addEventListener("click", stopCamera);
+    document.getElementById("switchCamBtn").addEventListener("click", () => {
+      facingMode = facingMode === "user" ? "environment" : "user";
+      startCamera();
+    });
+
+    document.getElementById("startScanBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("startScanBtn");
+      btn.disabled = true;
+      scanLine.classList.add("scanning");
+      capturedFrames = [];
+
+      for (let i = 1; i <= 3; i++) {
+        scanStatus.textContent = `جاري المسح الضوئي... لقطة ${i} من 3`;
+        await new Promise((r) => setTimeout(r, 900));
+        capturedFrames.push(captureFrameFromVideo());
+        renderThumbs();
+      }
+
+      scanStatus.textContent = "✅ تم التقاط 3 لقطات بنجاح!";
+      await new Promise((r) => setTimeout(r, 600));
+      btn.disabled = false;
+      stopCamera();
+    });
+
+    document.getElementById("uploadTriggerBtn").addEventListener("click", () => {
+      document.getElementById("fileInput").click();
+    });
+
+    document.getElementById("fileInput").addEventListener("change", async (e) => {
+      hideError();
+      const files = Array.from(e.target.files).slice(0, 3 - capturedFrames.length);
+      for (const file of files) {
+        const dataUrl = await resizeImageFile(file, 768);
+        if (capturedFrames.length < 3) {
+          capturedFrames.push(dataUrl);
+        }
+      }
+      renderThumbs();
+      e.target.value = "";
+    });
+
+    function resizeImageFile(file, maxDim) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              const ratio = Math.min(maxDim / w, maxDim / h);
+              w = Math.round(w * ratio);
+              h = Math.round(h * ratio);
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", 0.72));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("analyzeBtn").addEventListener("click", async () => {
+      hideError();
+      const customerName = document.getElementById("customerName").value.trim();
+      const customerPhone = document.getElementById("customerPhone").value.trim();
+      const branch = document.getElementById("branch").value;
+      const userNotes = document.getElementById("userNotes").value.trim();
+      const desiredColor = document.getElementById("desiredColor").value.trim();
+      const wantExtensions = document.getElementById("wantExtensions").checked;
+      const wantProducts = document.getElementById("wantProducts").checked;
+
+      if (!customerName || !customerPhone) {
+        showError("من فضلك اكتبي الاسم ورقم الموبايل أولاً عشان نطلعلك رقم حجز خاص بيكي.");
+        return;
+      }
+
+      if (capturedFrames.length === 0 && !userNotes) {
+        showError("صوّري شعرك بالكاميرا أو ارفعي صورة (أو اكتبي وصف لحالة شعرك) عشان نقدر نحلله بدقة.");
+        return;
+      }
+
+      stopCamera();
+      document.getElementById("formSection").style.display = "none";
+      document.getElementById("loaderSection").classList.add("active");
+
+      try {
+        const res = await fetch(ENDPOINT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            salon_id: SALON_ID,
+            customerName,
+            customerPhone,
+            branch,
+            userNotes,
+            desiredColor,
+            wantExtensions,
+            wantProducts,
+            frames: capturedFrames,
+          }),
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || "حصل خطأ أثناء التحليل، جربي تاني بعد لحظات.");
+        }
+
+        lastApiResponse = { ...data, customerName, branch };
+        renderResults(lastApiResponse);
+      } catch (err) {
+        document.getElementById("loaderSection").classList.remove("active");
+        document.getElementById("formSection").style.display = "block";
+        showError("عذراً: " + err.message);
+      }
+    });
+
+    function renderResults(data) {
+      document.getElementById("loaderSection").classList.remove("active");
+      document.getElementById("resultSection").style.display = "block";
+
+      const d = data.diagnosis || {};
+      if (data.salon_name) {
+        document.getElementById("brandTitle").textContent = data.salon_name;
+      }
+
+      document.getElementById("bookingBadge").textContent =
+        data.booking_number ? `رقم التشخيص والحجز: #${data.booking_number}` : "تقرير تشخيص جاهز";
+
+      document.getElementById("resCondition").textContent = d.hair_condition || "تم فحص حالة الشعر.";
+      document.getElementById("resService").textContent = d.recommended_service || "استشارة مع خبير الصالون";
+
+      const extBlock = document.getElementById("extBlock");
+      if (isValidValue(d.extensions_advice)) {
+        extBlock.style.display = "block";
+        document.getElementById("resExtensions").textContent = d.extensions_advice;
+      } else {
+        extBlock.style.display = "none";
+      }
+
+      const prodBlock = document.getElementById("prodBlock");
+      if (d.products_routine && typeof d.products_routine === "object" && (isValidValue(d.products_routine.loreal) || isValidValue(d.products_routine.kerastase))) {
+        prodBlock.style.display = "block";
+        let html = "";
+        if (isValidValue(d.products_routine.loreal)) {
+          html += `<div><strong>• L'Oréal Professionnel:</strong> ${d.products_routine.loreal}</div>`;
+        }
+        if (isValidValue(d.products_routine.kerastase)) {
+          html += `<div style="margin-top:6px;"><strong>• Kérastase:</strong> ${d.products_routine.kerastase}</div>`;
+        }
+        document.getElementById("resProducts").innerHTML = html;
+      } else {
+        prodBlock.style.display = "none";
+      }
+
+      const dyeBlock = document.getElementById("dyeBlock");
+      if (isValidValue(d.dye_formula)) {
+        dyeBlock.style.display = "block";
+        document.getElementById("resDye").textContent = d.dye_formula;
+      } else {
+        dyeBlock.style.display = "none";
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("whatsappBtn").addEventListener("click", () => {
+      if (!lastApiResponse) return;
+      const d = lastApiResponse.diagnosis || {};
+      const phone = (lastApiResponse.whatsapp || "201000000000").replace(/\D/g, "");
+      const msg =
+        `أهلاً ${lastApiResponse.salon_name || "SENSE"} ✨\n` +
+        `عملت تشخيص الشعر الذكي وحابة أحجز:\n` +
+        `• رقم التشخيص: #${lastApiResponse.booking_number || "-"}\n` +
+        `• الاسم: ${lastApiResponse.customerName}\n` +
+        `• الفرع: ${lastApiResponse.branch}\n` +
+        `• الخدمة المرشحة: ${d.recommended_service || "-"}\n` +
+        (isValidValue(d.dye_formula) ? `• الصبغة المقترحة: ${d.dye_formula}\n` : "");
+
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
+    });
+
+    document.getElementById("shareCardBtn").addEventListener("click", async () => {
+      if (!lastApiResponse) return;
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      const d = lastApiResponse.diagnosis || {};
+      const canvas = document.getElementById("storyCanvas");
+      const ctx = canvas.getContext("2d");
+
+      const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1920);
+      bgGrad.addColorStop(0, "#191305");
+      bgGrad.addColorStop(0.5, "#080808");
+      bgGrad.addColorStop(1, "#141006");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      ctx.strokeStyle = "#d4af37";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(55, 55, 970, 1810);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#f3d678";
+      ctx.font = "bold 74px Georgia, serif";
+      ctx.fillText(lastApiResponse.salon_name || "SENSE BEAUTY SALON", 540, 230);
+
+      ctx.fillStyle = "#d4af37";
+      ctx.font = "600 32px Cairo, sans-serif";
+      ctx.fillText("AI HAIR DIAGNOSTIC REPORT", 540, 295);
+
+      ctx.beginPath();
+      ctx.moveTo(320, 355);
+      ctx.lineTo(760, 355);
+      ctx.strokeStyle = "rgba(212,175,55,0.6)";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = "rgba(212,175,55,0.16)";
+      ctx.fillRect(290, 420, 500, 84);
+      ctx.strokeStyle = "#d4af37";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(290, 420, 500, 84);
+      ctx.fillStyle = "#f3d678";
+      ctx.font = "bold 38px Cairo, sans-serif";
+      ctx.fillText(`تشخيص رقم #${lastApiResponse.booking_number || "VIP"}`, 540, 475);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 54px Cairo, sans-serif";
+      wrapCanvasText(ctx, `“${d.share_summary || "شعرك جاهز لأفضل روتين عناية وترميم"}”`, 540, 680, 840, 82);
+
+      ctx.fillStyle = "#141414";
+      ctx.fillRect(120, 980, 840, 320);
+      ctx.strokeStyle = "rgba(212,175,55,0.5)";
+      ctx.strokeRect(120, 980, 840, 320);
+
+      ctx.fillStyle = "#d4af37";
+      ctx.font = "bold 36px Cairo, sans-serif";
+      ctx.fillText("الخدمة المرشحة ليّ ✨", 540, 1060);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 46px Cairo, sans-serif";
+      wrapCanvasText(ctx, d.recommended_service || "Hair Treatment", 540, 1165, 760, 66);
+
+      ctx.fillStyle = "#a8a8a8";
+      ctx.font = "600 34px Cairo, sans-serif";
+      ctx.fillText("جرّبي تشخيص شعرك المجاني بالذكاء الاصطناعي", 540, 1620);
+
+      ctx.fillStyle = "#f3d678";
+      ctx.font = "bold 38px Cairo, sans-serif";
+      ctx.fillText("المهندسين • الشيخ زايد", 540, 1700);
+
+      canvas.toBlob(async (blob) => {
+        const file = new File([blob], `sense-diagnosis-${lastApiResponse.booking_number || "card"}.png`, { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: "تشخيص شعري من SENSE",
+              text: "نتيجة تشخيص شعري بالذكاء الاصطناعي في SENSE Beauty Salon ✨",
+            });
+            return;
+          } catch (_) {}
+        }
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = file.name;
+        link.click();
+      }, "image/png");
+    });
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = String(text).split(" ");
+      let line = "";
+      let currY = y;
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line + words[i] + " ";
+        if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+          ctx.fillText(line.trim(), x, currY);
+          line = words[i] + " ";
+          currY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line.trim(), x, currY);
+    }
+
+    document.getElementById("restartBtn").addEventListener("click", () => {
+      capturedFrames = [];
+      renderThumbs();
+      document.getElementById("resultSection").style.display = "none";
+      document.getElementById("formSection").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
