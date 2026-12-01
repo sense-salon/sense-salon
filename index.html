@@ -6,21 +6,25 @@
 <meta name="theme-color" content="#050505" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="Sense Salon" />
+<meta name="apple-mobile-web-app-title" content="SENSE Salon" />
 <link rel="apple-touch-icon" href="./IMG_9701.jpeg" />
 <link rel="icon" type="image/jpeg" href="./IMG_9701.jpeg" />
-<title>Sense Salon | سينس صالون</title>
+<title>SENSE Salon | سينس صالون</title>
 <meta property="og:title" content="Sense Salon | سينس صالون" />
 <meta property="og:site_name" content="Sense Salon" />
-<meta property="og:description" content="كارت الولاء الرقمي وحجز المواعيد — اجمعي 6 أختام واحصلي على خصم 50%" />
+<meta property="og:description" content="كارت الولاء الرقمي، تشخيص الشعر بالذكاء الاصطناعي، وحجز المواعيد — اجمعي 6 أختام واحصلي على خصم 50%" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://sense-salon.github.io/sense-salon/" />
 <meta property="og:image" content="https://sense-salon.github.io/sense-salon/IMG_9701.jpeg" />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
 <style>
-:root{--bg:#050505;--card:#111;--card2:#181818;--gold:#d4af37;--gold2:#f3d98b;--dim:rgba(212,175,55,.22);--border:rgba(212,175,55,.28);--txt:#f5f5f5;--muted:#9e9e9e;--danger:#e05252;--ok:#38b778}
+:root{
+  --bg:#050505;--card:#111;--card2:#181818;--gold:#d4af37;--gold2:#f3d98b;
+  --dim:rgba(212,175,55,.22);--border:rgba(212,175,55,.28);--txt:#f5f5f5;
+  --muted:#9e9e9e;--danger:#e05252;--ok:#38b778;--whatsapp:#25d366;
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:radial-gradient(circle at top,#171206 0%,#050505 48%);color:var(--txt);font-family:'Cairo',sans-serif;min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+body{margin:0;background:radial-gradient(circle at top,#171206 0%,#050505 48%);color:var(--txt);font-family:'Cairo',sans-serif;min-height:100vh;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .en{font-family:'Playfair Display',serif;letter-spacing:.6px}
 .container{max-width:480px;margin:0 auto;padding:16px}
 .logo-wrap{background:#000;border-radius:50%;border:1.5px solid var(--border);overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 0 28px rgba(212,175,55,.16)}
@@ -35,13 +39,16 @@ body{margin:0;background:radial-gradient(circle at top,#171206 0%,#050505 48%);c
 .card{background:linear-gradient(160deg,#141414 0%,#0b0b0b 100%);border:1px solid var(--border);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 12px 32px rgba(0,0,0,.55)}
 .gold-t{background:linear-gradient(90deg,#d4af37,#f8e59d,#c59b27);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 label{display:block;font-size:12px;color:var(--gold2);margin-bottom:6px;font-weight:700}
-input,select{width:100%;background:#0a0a0a;border:1px solid rgba(212,175,55,.3);color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;font-family:inherit;outline:none;margin-bottom:12px}
-input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 2px var(--dim)}
-.btn{width:100%;border:none;border-radius:14px;padding:13px 16px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer}
+input[type="text"],input[type="tel"],input[type="date"],input[type="password"],select,textarea{width:100%;background:#0a0a0a;border:1px solid rgba(212,175,55,.3);color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;font-family:inherit;outline:none;margin-bottom:12px}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 2px var(--dim)}
+textarea{min-height:76px;resize:vertical}
+.btn{width:100%;border:none;border-radius:14px;padding:13px 16px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
 .btn-g{background:linear-gradient(135deg,#b88a1e 0%,#f1d47b 50%,#c89b2b 100%);color:#080808}
 .btn-o{background:transparent;border:1px solid var(--border);color:var(--gold2)}
 .btn-ok{background:var(--ok);color:#05140c}
+.btn-wa{background:var(--whatsapp);color:#041d0d}
 .btn-d{background:rgba(224,82,82,.15);border:1px solid var(--danger);color:#ff8e8e}
 .stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
 .slot{aspect-ratio:1;border-radius:16px;border:1.5px dashed rgba(212,175,55,.35);background:#0a0a0a;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.25s}
@@ -52,8 +59,8 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 2px var(--dim
 .banner.ready{background:linear-gradient(135deg,#b88a1e,#f1d47b);color:#050505;animation:pulse 1.8s infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,.5)}50%{box-shadow:0 0 0 10px rgba(212,175,55,0)}}
 .qr-box{background:#fff;padding:12px;border-radius:16px;display:inline-flex;margin:8px auto}
-.bnav{position:fixed;bottom:0;left:0;right:0;z-index:35;background:rgba(10,10,10,.96);backdrop-filter:blur(12px);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
-.nav-i{background:none;border:none;color:var(--muted);font-family:inherit;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 12px}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:35;background:rgba(10,10,10,.96);backdrop-filter:blur(12px);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.nav-i{background:none;border:none;color:var(--muted);font-family:inherit;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 8px;flex:1}
 .nav-i.active{color:var(--gold2)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .chip{padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:#0d0d0d;color:#ddd;font-size:12px;cursor:pointer;user-select:none}
@@ -69,6 +76,36 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 2px var(--dim
 .sval{font-size:22px;font-weight:800;color:var(--gold2)}.slbl{font-size:11px;color:var(--muted)}
 .hidden{display:none!important}
 .toast{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#1a1a1a;border:1px solid var(--gold);color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;font-weight:700;z-index:90;box-shadow:0 8px 25px rgba(0,0,0,.7);display:none;max-width:92%;text-align:center;word-break:break-word}
+
+/* AI Diagnostic Styles */
+.ai-toggles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.toggle-box{display:flex;align-items:center;gap:8px;background:#0a0a0a;border:1px solid rgba(212,175,55,.25);border-radius:12px;padding:10px 11px;cursor:pointer;font-size:12.5px;color:#eee;user-select:none;margin:0}
+.toggle-box input{accent-color:var(--gold);width:17px;height:17px;margin:0;flex-shrink:0}
+.camera-wrap{position:relative;width:100%;aspect-ratio:3/4;background:#000;border-radius:16px;overflow:hidden;border:1px solid var(--border);display:none;margin-bottom:12px}
+.camera-wrap.active{display:block}
+#cameraVideo{width:100%;height:100%;object-fit:cover}
+.scan-line{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold2),var(--gold),transparent);box-shadow:0 0 18px var(--gold);display:none;animation:scanMove 1.8s infinite ease-in-out}
+.scan-line.scanning{display:block}
+@keyframes scanMove{0%{top:8%}50%{top:90%}100%{top:8%}}
+.scan-status{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);border:1px solid var(--gold);color:var(--gold2);padding:6px 14px;border-radius:999px;font-size:12px;white-space:nowrap}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn-row .btn{flex:1;min-width:130px;padding:12px;font-size:13.5px}
+.thumbs{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.thumb-item{position:relative;width:72px;height:72px;border-radius:10px;overflow:hidden;border:1px solid var(--gold)}
+.thumb-item img{width:100%;height:100%;object-fit:cover}
+.thumb-remove{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.8);color:#fff;border:none;font-size:12px;cursor:pointer}
+.ai-hint{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.6}
+.ai-loader{display:none;text-align:center;padding:28px 14px}
+.ai-loader.active{display:block}
+.spinner{width:44px;height:44px;border:3px solid rgba(212,175,55,.2);border-top-color:var(--gold);border-radius:50%;margin:0 auto 14px;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.error-box{display:none;background:rgba(224,82,82,.14);border:1px solid var(--danger);color:#ffb3b3;padding:12px;border-radius:12px;font-size:13px;margin-bottom:12px}
+.booking-pill{display:inline-block;background:var(--dim);border:1px solid var(--gold);color:var(--gold2);padding:5px 14px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:14px}
+.res-block{background:#0d0d0d;border-right:3px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:11px}
+.res-label{font-size:12px;color:var(--gold2);font-weight:700;margin-bottom:4px}
+.res-text{font-size:14px;line-height:1.7;color:#f0f0f0}
+.disclaimer{font-size:11.5px;color:var(--muted);text-align:center;margin:14px 0;line-height:1.6}
+#storyCanvas{display:none}
 </style>
 </head>
 <body>
@@ -77,27 +114,34 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 2px var(--dim
   <div class="topbar-in">
     <div class="brand-mini">
       <div class="logo-wrap"><img src="./IMG_9701.jpeg" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/sense-salon/sense-salon/main/IMG_9701.jpeg'" alt="SENSE" /></div>
-      <div><div class="brand-t en">SENSE Beauty Salon</div><div class="brand-s" id="headerUser">VIP Loyalty Club</div></div>
+      <div><div class="brand-t en">SENSE Salon</div><div class="brand-s" id="headerUser">VIP Loyalty & AI Club</div></div>
     </div>
     <div style="display:flex;gap:6px"><button class="icon-btn" onclick="openAdminModal()">🔒 الإدارة</button><button class="icon-btn" onclick="logoutCustomer()">خروج</button></div>
   </div>
 </header>
+
 <main class="container">
+  <!-- Login View -->
   <section id="loginView">
     <div class="card" style="text-align:center;padding-top:26px">
       <div class="logo-wrap" style="width:130px;height:130px;margin:0 auto 14px"><img src="./IMG_9701.jpeg" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/sense-salon/sense-salon/main/IMG_9701.jpeg'" alt="SENSE Logo" /></div>
-      <h1 class="en gold-t" style="margin:0;font-size:24px">SENSE Beauty Salon</h1>
-      <p style="color:var(--muted);font-size:13px;margin:6px 0 18px">كارت الولاء الرقمي وحجز المواعيد — اجمعي 6 أختام واحصلي على <strong style="color:var(--gold2)">خصم 50%</strong></p>
+      <h1 class="en gold-t" style="margin:0;font-size:26px">SENSE Salon</h1>
+      <p style="color:var(--muted);font-size:13px;margin:6px 0 18px">كارت الولاء الرقمي، تشخيص الشعر بالذكاء الاصطناعي، وحجز المواعيد — اجمعي 6 أختام واحصلي على <strong style="color:var(--gold2)">خصم 50%</strong></p>
       <div style="text-align:right">
         <label>رقم الموبايل</label><input id="loginPhone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" />
         <label>الاسم (للعميلات الجدد)</label><input id="loginName" type="text" placeholder="اكتبي اسمك بالكامل" />
         <button class="btn btn-g" onclick="handleLogin()" id="loginBtn">دخول / فتح الكارت ✨</button>
       </div>
-      <div style="margin-top:14px;border-top:1px solid rgba(255,255,255,.08);padding-top:12px">
+      <div style="margin-top:12px">
+        <button class="btn btn-o" onclick="enterGuestDiagnostic()" style="font-size:13.5px;padding:11px">✨ جرّبي تشخيص الشعر بالذكاء الاصطناعي مباشرة</button>
+      </div>
+      <div style="margin-top:12px;border-top:1px solid rgba(255,255,255,.08);padding-top:12px">
         <button class="btn btn-o" onclick="openAdminModal()" style="font-size:13px;padding:10px">🔒 دخول الشركاء والكاشير</button>
       </div>
     </div>
   </section>
+
+  <!-- Tab 1: Wallet -->
   <section id="tabWallet" class="hidden">
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
@@ -110,7 +154,10 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 2px var(--dim
         <span>الرصيد الحالي: <strong id="stampCountDisplay" style="color:var(--gold2)">0</strong> / 6</span>
         <span>إجمالي زياراتك: <strong id="totalVisitsDisplay" style="color:#fff">0</strong></span>
       </div>
-      <button class="btn btn-g" onclick="openCashierStampModal()">✨ ختم زيارة جديدة (للكاشير)</button>
+      <div style="display:grid;gap:10px">
+        <button class="btn btn-g" onclick="openCashierStampModal()">✨ ختم زيارة جديدة (للكاشير)</button>
+        <button class="btn btn-o" onclick="switchTab('tabDiagnostic', document.getElementById('navDiagBtn'))">🔬 تشخيص شعرك بالذكاء الاصطناعي</button>
+      </div>
     </div>
     <div class="card" style="text-align:center">
       <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px">
@@ -121,6 +168,132 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 2px var(--dim
       <div class="qr-box"><div id="customerQr"></div></div>
     </div>
   </section>
+
+  <!-- Tab 2: AI Hair Diagnostic -->
+  <section id="tabDiagnostic" class="hidden">
+    <div id="aiErrorBox" class="error-box"></div>
+
+    <div id="aiFormSection">
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <div class="logo-wrap" style="width:40px;height:40px;flex-shrink:0"><img src="./IMG_9701.jpeg" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/sense-salon/sense-salon/main/IMG_9701.jpeg'" alt="SENSE" /></div>
+          <div>
+            <h2 class="gold-t" style="margin:0;font-size:17px">تشخيص الشعر بالذكاء الاصطناعي ✨</h2>
+            <div style="font-size:11.5px;color:var(--muted)">SENSE Salon • فحص فوري وترشيح الخبير</div>
+          </div>
+        </div>
+
+        <label>1. فحص الشعر بالكاميرا اللايف أو الصور</label>
+        <div class="camera-wrap" id="cameraWrap">
+          <video id="cameraVideo" autoplay playsinline muted></video>
+          <div class="scan-line" id="scanLine"></div>
+          <div class="scan-status" id="scanStatus">وجّهي الكاميرا على شعرك في إضاءة واضحة</div>
+        </div>
+
+        <div class="btn-row" id="cameraControlsClosed">
+          <button type="button" class="btn btn-g" id="openCameraBtn">🎥 فتح الكاميرا اللايف</button>
+          <button type="button" class="btn btn-o" id="uploadTriggerBtn">🖼️ رفع صور من الموبايل</button>
+          <input type="file" id="fileInput" accept="image/*" multiple style="display:none" />
+        </div>
+
+        <div class="btn-row" id="cameraControlsOpen" style="display:none">
+          <button type="button" class="btn btn-g" id="startScanBtn">✨ ابدأ المسح (3 لقطات)</button>
+          <button type="button" class="btn btn-o" id="switchCamBtn">🔄 قلب الكاميرا</button>
+          <button type="button" class="btn btn-o" id="closeCamBtn">✖️ إغلاق</button>
+        </div>
+
+        <div class="thumbs" id="thumbsContainer"></div>
+        <p class="ai-hint">يمكنك التقاط حتى 3 صور واضحة للشعر (الأطراف والجذور). الصور تُستخدم للتحليل اللحظي فقط ولا يتم نشرها أبداً.</p>
+      </div>
+
+      <div class="card">
+        <h3 class="gold-t" style="margin:0 0 12px;font-size:16px">2. بياناتك وهدفك من الجلسة</h3>
+
+        <label for="aiCustomerName">الاسم *</label>
+        <input type="text" id="aiCustomerName" placeholder="اكتبي اسمك هنا" />
+
+        <label for="aiCustomerPhone">رقم الموبايل (واتساب) *</label>
+        <input type="tel" id="aiCustomerPhone" inputmode="tel" placeholder="01XXXXXXXXX" />
+
+        <label for="aiBranch">الفرع الأقرب ليكي</label>
+        <select id="aiBranch">
+          <option value="فرع المهندسين">فرع المهندسين (Mohandessin)</option>
+          <option value="فرع الشيخ زايد">فرع الشيخ زايد (Sheikh Zayed)</option>
+        </select>
+
+        <label for="aiUserNotes">اوصفيلنا حالة شعرك أو اللي مضايقك فيه</label>
+        <textarea id="aiUserNotes" placeholder="مثلاً: شعري فيه هيشان وجفاف في الأطراف، أو سبق صبغه وعايزة ترميم ولمعان..."></textarea>
+
+        <label for="aiDesiredColor">لو حابة تصبغي شعرك، إيه اللون اللي في بالك؟ (اختياري)</label>
+        <input type="text" id="aiDesiredColor" placeholder="مثلاً: أشقر رمادي، بني شوكولاتة، كراميل..." />
+
+        <div class="ai-toggles">
+          <label class="toggle-box">
+            <input type="checkbox" id="aiWantExtensions" />
+            <span>تركيب شعر (Extensions)</span>
+          </label>
+          <label class="toggle-box">
+            <input type="checkbox" id="aiWantProducts" checked />
+            <span>روتين L'Oréal و Kérastase</span>
+          </label>
+        </div>
+
+        <button type="button" class="btn btn-g" id="analyzeBtn" style="font-size:16px;padding:14px">
+          ✨ ابدأ التشخيص الذكي الآن
+        </button>
+      </div>
+    </div>
+
+    <div id="aiLoaderSection" class="card ai-loader">
+      <div class="spinner"></div>
+      <div style="font-weight:700;color:var(--gold2);font-size:16px">جاري تحليل شعرك بذكاء SENSE Salon...</div>
+      <div class="ai-hint">ثواني بسيطة وهنجهزلك التقرير الكامل وترشيح الخبير</div>
+    </div>
+
+    <div id="aiResultSection" class="card hidden">
+      <div style="text-align:center">
+        <div class="booking-pill" id="aiBookingBadge">رقم التشخيص: #--</div>
+      </div>
+
+      <div class="res-block">
+        <div class="res-label">🔍 حالة الشعر</div>
+        <div class="res-text" id="resCondition"></div>
+      </div>
+
+      <div class="res-block">
+        <div class="res-label">👑 الخدمة الأنسب ليكي في الصالون</div>
+        <div class="res-text" id="resService" style="font-weight:700;color:var(--gold2)"></div>
+      </div>
+
+      <div class="res-block" id="extBlock" style="display:none">
+        <div class="res-label">💇‍♀️ ترشيح تركيب الشعر (Extensions)</div>
+        <div class="res-text" id="resExtensions"></div>
+      </div>
+
+      <div class="res-block" id="prodBlock" style="display:none">
+        <div class="res-label">🧴 روتين العناية المقترح (L'Oréal & Kérastase)</div>
+        <div class="res-text" id="resProducts"></div>
+      </div>
+
+      <div class="res-block" id="dyeBlock" style="display:none">
+        <div class="res-label">🎨 درجة ورقم الصبغة المقترحة</div>
+        <div class="res-text" id="resDye"></div>
+      </div>
+
+      <p class="disclaimer">
+        ⚠️ هذا التقرير هو ترشيح تجميلي مبدئي بالذكاء الاصطناعي وليس تشخيصاً طبياً، ويقوم خبير الصالون بتأكيد الخطة الأنسب عند الفحص على الطبيعة.
+      </p>
+
+      <div style="display:grid;gap:10px">
+        <button type="button" class="btn btn-wa" id="aiWhatsappBtn">💬 احجزي الجلسة الآن على واتساب</button>
+        <button type="button" class="btn btn-g" id="aiShareCardBtn">📲 تحميل / مشاركة كارت التشخيص (Story)</button>
+        <button type="button" class="btn btn-o" id="aiBookDirectBtn">📅 حجز الموعد مباشرة في التطبيق</button>
+        <button type="button" class="btn btn-o" id="aiRestartBtn">🔄 إجراء تشخيص جديد</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab 3: Book Appointment -->
   <section id="tabBook" class="hidden">
     <div class="card">
       <h2 class="gold-t" style="margin:0 0 12px;font-size:18px">حجز موعد جديد 📅</h2>
@@ -136,15 +309,23 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 2px var(--dim
     </div>
     <div class="card"><h3 style="margin:0 0 10px;font-size:15px;color:var(--gold2)">حجوزاتك المسجلة</h3><div id="myBookingsList"></div></div>
   </section>
+
+  <!-- Tab 4: Visits History -->
   <section id="tabHistory" class="hidden">
     <div class="card"><h2 class="gold-t" style="margin:0 0 12px;font-size:18px">سجل زياراتك 💎</h2><div id="myVisitsList"></div></div>
   </section>
 </main>
+
 <nav id="bottomNav" class="bnav hidden">
-  <button class="nav-i active" onclick="switchTab('tabWallet',this)"><span style="font-size:19px">👑</span><span>كارتي</span></button>
-  <button class="nav-i" onclick="switchTab('tabBook',this)"><span style="font-size:19px">📅</span><span>حجز موعد</span></button>
-  <button class="nav-i" onclick="switchTab('tabHistory',this)"><span style="font-size:19px">📜</span><span>زياراتي</span></button>
+  <button class="nav-i active" id="navWalletBtn" onclick="switchTab('tabWallet',this)"><span style="font-size:19px">👑</span><span>كارتي</span></button>
+  <button class="nav-i" id="navDiagBtn" onclick="switchTab('tabDiagnostic',this)"><span style="font-size:19px">🔬</span><span>التشخيص الذكي</span></button>
+  <button class="nav-i" id="navBookBtn" onclick="switchTab('tabBook',this)"><span style="font-size:19px">📅</span><span>حجز موعد</span></button>
+  <button class="nav-i" id="navHistBtn" onclick="switchTab('tabHistory',this)"><span style="font-size:19px">📜</span><span>زياراتي</span></button>
 </nav>
+
+<canvas id="storyCanvas" width="1080" height="1920"></canvas>
+
+<!-- Cashier Stamp Modal -->
 <div id="stampModal" class="modal"><div class="sheet">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 class="gold-t" style="margin:0">اعتماد ختم الكاشير 🔒</h3><button class="icon-btn" onclick="closeModal('stampModal')">إغلاق</button></div>
   <label>رقم موبايل العميلة</label><input id="stampPhoneInput" type="tel" placeholder="01XXXXXXXXX" />
@@ -154,6 +335,8 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 2px var(--dim
   <label>كلمة سر الكاشير (للشركاء)</label><input id="stampPassInput" type="password" inputmode="numeric" placeholder="••••••" />
   <div style="display:grid;gap:10px;margin-top:6px"><button class="btn btn-g" onclick="confirmCashierStamp(false)">✅ إضافة +1 ختم</button><button class="btn btn-ok" onclick="confirmCashierStamp(true)">🎁 استبدال خصم 50% وتصفير الكارت</button></div>
 </div></div>
+
+<!-- Admin Modal -->
 <div id="adminModal" class="modal"><div class="sheet">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 class="gold-t" style="margin:0">لوحة إدارة الشركاء 👑</h3><button class="icon-btn" onclick="closeModal('adminModal')">إغلاق</button></div>
   <div id="adminAuthBox"><label>كلمة سر الإدارة الموحدة</label><input id="adminPassInput" type="password" inputmode="numeric" placeholder="••••••" /><button class="btn btn-g" onclick="unlockAdmin()">فتح لوحة الإدارة 🔓</button></div>
@@ -180,21 +363,36 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 2px var(--dim
     <div id="admQr" class="hidden" style="text-align:center"><p style="font-size:13px;color:var(--muted)">صوّري الكود ده واطبعيه على الكاشير عشان أي عميلة تمسحه وتدخل علطول:</p><div class="qr-box"><div id="salonDeskQr"></div></div><div id="salonUrlText" style="font-size:11px;color:var(--gold2);word-break:break-all;margin-top:8px"></div></div>
   </div>
 </div></div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script>
 const SUPABASE_URL='https://asvdlhjfpekoivbsucbl.supabase.co';
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFzdmRsaGpmcGVrb2l2YnN1Y2JsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0NTkxNzQsImV4cCI6MjExMTAzNTE3NH0.je4OE68Lg0uA4-LBQvA_R9j6J9i37RecDoXC7t3z7Qg';
+const AI_ENDPOINT_URL='https://asvdlhjfpekoivbsucbl.supabase.co/functions/v1/analyze-hair';
+const SALON_ID='sense-salon';
 const ADMIN_PASS='188200';
 const SERVICES=['Brushing','Hair Treatment','Highlights','Dye','Haircut','Nails - Manicure','Nails - Pedicure','Nails - Gel / Acrylic','Hair Mask'];
 const sb=window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+
 let currentCustomer=null,adminUnlocked=false,selectedServices=new Set(['Brushing']);
+let capturedFrames=[],camStream=null,facingMode='user',lastAiResponse=null;
+
 const $=id=>document.getElementById(id);
 const norm=s=>(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s+/g,'').trim();
 const esc=s=>String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function showToast(m,d=3500){const e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(window._t);window._t=setTimeout(()=>e.style.display='none',d);}
 function closeModal(id){$(id).classList.remove('open');}
+
+function prefillAiCustomer(){
+  if(currentCustomer){
+    if(!$('aiCustomerName').value.trim())$('aiCustomerName').value=currentCustomer.name||'';
+    if(!$('aiCustomerPhone').value.trim())$('aiCustomerPhone').value=currentCustomer.phone||'';
+  }
+}
+
 function renderChips(){const w=$('stampServicesChips');w.innerHTML='';SERVICES.forEach(s=>{const c=document.createElement('span');c.className='chip'+(selectedServices.has(s)?' sel':'');c.textContent=s;c.onclick=()=>{selectedServices.has(s)?selectedServices.delete(s):selectedServices.add(s);renderChips();};w.appendChild(c);});}
+
 async function handleLogin(){
   if(!sb)return showToast('مكتبة الاتصال محملتش، اتأكد من النت واعمل Refresh',5000);
   const phone=norm($('loginPhone').value),name=$('loginName').value.trim();
@@ -212,9 +410,61 @@ async function handleLogin(){
   }catch(e){showToast('خطأ: '+((e&&(e.message||e.error_description))||'تأكدي من الإنترنت وحاولي تاني'),6000);}
   finally{btn.disabled=false;btn.textContent='دخول / فتح الكارت ✨';}
 }
-function enterApp(){$('loginView').classList.add('hidden');$('appHeader').classList.remove('hidden');$('bottomNav').classList.remove('hidden');switchTab('tabWallet',document.querySelector('.nav-i'));renderWallet();loadMyBookings();loadMyVisits();}
-function logoutCustomer(){localStorage.removeItem('sense_phone');currentCustomer=null;['appHeader','bottomNav','tabWallet','tabBook','tabHistory'].forEach(i=>$(i).classList.add('hidden'));$('loginView').classList.remove('hidden');}
-function switchTab(t,b){['tabWallet','tabBook','tabHistory'].forEach(i=>$(i).classList.add('hidden'));$(t).classList.remove('hidden');document.querySelectorAll('.nav-i').forEach(e=>e.classList.remove('active'));if(b)b.classList.add('active');if(t==='tabBook')loadMyBookings();if(t==='tabHistory')loadMyVisits();}
+
+function enterApp(initialTab='tabWallet'){
+  $('loginView').classList.add('hidden');
+  $('appHeader').classList.remove('hidden');
+  $('bottomNav').classList.remove('hidden');
+  prefillAiCustomer();
+  if(initialTab==='tabDiagnostic'){
+    switchTab('tabDiagnostic',$('navDiagBtn'));
+  }else{
+    switchTab('tabWallet',$('navWalletBtn'));
+  }
+  renderWallet();
+  loadMyBookings();
+  loadMyVisits();
+}
+
+function enterGuestDiagnostic(){
+  $('loginView').classList.add('hidden');
+  $('appHeader').classList.remove('hidden');
+  $('bottomNav').classList.remove('hidden');
+  $('headerUser').textContent='AI Hair Diagnostic';
+  switchTab('tabDiagnostic',$('navDiagBtn'));
+}
+
+function logoutCustomer(){
+  stopCamera();
+  localStorage.removeItem('sense_phone');
+  currentCustomer=null;
+  ['appHeader','bottomNav','tabWallet','tabDiagnostic','tabBook','tabHistory'].forEach(i=>$(i).classList.add('hidden'));
+  $('loginView').classList.remove('hidden');
+}
+
+function switchTab(t,b){
+  if(t!=='tabDiagnostic')stopCamera();
+  ['tabWallet','tabDiagnostic','tabBook','tabHistory'].forEach(i=>$(i).classList.add('hidden'));
+  $(t).classList.remove('hidden');
+  document.querySelectorAll('.nav-i').forEach(e=>e.classList.remove('active'));
+  if(b)b.classList.add('active');
+  if(t==='tabDiagnostic')prefillAiCustomer();
+  if(t==='tabWallet'&&!currentCustomer){
+    showToast('سجّلي رقم موبايلك لفتح كارت الولاء ✨');
+    logoutCustomer();
+    return;
+  }
+  if(t==='tabBook'){
+    if(!currentCustomer){showToast('سجّلي رقم موبايلك أولاً لحجز موعد');logoutCustomer();return;}
+    loadMyBookings();
+  }
+  if(t==='tabHistory'){
+    if(!currentCustomer){showToast('سجّلي رقم موبايلك أولاً لعرض زياراتك');logoutCustomer();return;}
+    loadMyVisits();
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
 function renderWallet(){
   if(!currentCustomer)return;
   $('headerUser').textContent=currentCustomer.name;$('custNameDisplay').textContent=currentCustomer.name;$('custPhoneDisplay').textContent=currentCustomer.phone;$('stampCountDisplay').textContent=currentCustomer.stamps;$('totalVisitsDisplay').textContent=currentCustomer.total_visits;
@@ -226,7 +476,9 @@ function renderWallet(){
   const q=$('customerQr');q.innerHTML='';
   if(typeof QRCode!=='undefined')new QRCode(q,{text:`${location.href.split('?')[0]}?phone=${encodeURIComponent(currentCustomer.phone)}&cashier=1`,width:150,height:150});
 }
+
 function openCashierStampModal(p){renderChips();$('stampPhoneInput').value=p||(currentCustomer?currentCustomer.phone:'');$('stampPassInput').value='';$('stampNotes').value='';$('stampModal').classList.add('open');}
+
 async function confirmCashierStamp(redeem){
   if(!sb)return showToast('مكتبة الاتصال محملتش، اعمل Refresh');
   if(norm($('stampPassInput').value)!==ADMIN_PASS)return showToast('كلمة سر الكاشير غير صحيحة');
@@ -242,19 +494,23 @@ async function confirmCashierStamp(redeem){
   if(currentCustomer&&currentCustomer.phone===phone){currentCustomer=u;renderWallet();loadMyVisits();}
   closeModal('stampModal');showToast(redeem?'🎉 تم استبدال خصم 50% وتصفير الكارت':'✅ تم إضافة الختم بنجاح');if(adminUnlocked)refreshAdminData();
 }
+
 async function submitBooking(){
   if(!sb||!currentCustomer)return;const d=$('bookDate').value;if(!d)return showToast('اختاري تاريخ الحجز');
   const{error}=await sb.from('bookings').insert({phone:currentCustomer.phone,customer_name:currentCustomer.name,branch:$('bookBranch').value,service:$('bookService').value,booking_date:d,booking_time:$('bookTime').value,status:'Pending'});
   if(error)return showToast('تعذر إرسال الحجز: '+error.message,5000);showToast('✅ تم إرسال طلب الحجز بنجاح');loadMyBookings();
 }
+
 async function loadMyBookings(){
   if(!sb||!currentCustomer)return;const{data}=await sb.from('bookings').select('*').eq('phone',currentCustomer.phone).order('id',{ascending:false}).limit(15);
   $('myBookingsList').innerHTML=data&&data.length?data.map(b=>`<div class="item"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="color:var(--gold2)">${esc(b.service)}</strong><span class="badge ${b.status==='Confirmed'?'bc':b.status==='Cancelled'?'bx':'bp'}">${esc(b.status)}</span></div><div style="font-size:12px;color:var(--muted);margin-top:4px">📍 ${esc(b.branch)} • 🗓 ${esc(b.booking_date)} • ⏰ ${esc(b.booking_time)}</div></div>`).join(''):'<div style="color:var(--muted);font-size:13px">مفيش حجوزات مسجلة لسه.</div>';
 }
+
 async function loadMyVisits(){
   if(!sb||!currentCustomer)return;const{data}=await sb.from('visits').select('*').eq('phone',currentCustomer.phone).order('id',{ascending:false}).limit(20);
   $('myVisitsList').innerHTML=data&&data.length?data.map(v=>`<div class="item"><div style="display:flex;justify-content:space-between"><strong style="color:var(--gold2)">${esc(v.services)}</strong><span style="font-size:11px;color:var(--muted)">${new Date(v.created_at).toLocaleDateString('ar-EG')}</span></div><div style="font-size:12px;color:var(--muted);margin-top:4px">📍 ${esc(v.branch)} ${v.notes?'• '+esc(v.notes):''}</div></div>`).join(''):'<div style="color:var(--muted);font-size:13px">لسه مفيش زيارات مسجلة.</div>';
 }
+
 function openAdminModal(){$('adminModal').classList.add('open');if(adminUnlocked)refreshAdminData();}
 function unlockAdmin(){if(!sb)return showToast('مكتبة الاتصال محملتش، اعمل Refresh');if(norm($('adminPassInput').value)!==ADMIN_PASS)return showToast('كلمة السر غير صحيحة');adminUnlocked=true;$('adminAuthBox').classList.add('hidden');$('adminContent').classList.remove('hidden');refreshAdminData();renderDeskQr();}
 function switchAdminTab(id,el){['admStamp','admBookings','admCustomers','admQr'].forEach(t=>$(t).classList.add('hidden'));$(id).classList.remove('hidden');el.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');}
@@ -270,7 +526,260 @@ async function adminFindCustomer(){
 }
 async function updateBookingStatus(id,status){if(!sb)return;await sb.from('bookings').update({status}).eq('id',id);showToast('تم تحديث حالة الحجز');refreshAdminData();}
 function renderDeskQr(){const w=$('salonDeskQr');w.innerHTML='';const u=location.href.split('?')[0];$('salonUrlText').textContent=u;if(typeof QRCode!=='undefined')new QRCode(w,{text:u,width:170,height:170});}
-(async function(){try{$('bookDate').value=new Date().toISOString().split('T')[0];if(!sb)return;const sp=localStorage.getItem('sense_phone'),q=new URLSearchParams(location.search);if(sp){const{data:c}=await sb.from('customers').select('*').eq('phone',sp).maybeSingle();if(c){currentCustomer=c;enterApp();}}if(q.get('phone')&&q.get('cashier')==='1')openCashierStampModal(norm(q.get('phone')));}catch(e){}})();
+
+/* ================= AI HAIR DIAGNOSTIC LOGIC ================= */
+function showAiError(msg){const b=$('aiErrorBox');b.textContent=msg;b.style.display='block';window.scrollTo({top:0,behavior:'smooth'});}
+function hideAiError(){$('aiErrorBox').style.display='none';}
+function isValidVal(val){if(!val)return false;if(typeof val==='string'){const c=val.trim().toLowerCase();return c!==''&&c!=='null'&&c!=='none';}return true;}
+
+function renderAiThumbs(){
+  const w=$('thumbsContainer');w.innerHTML='';
+  capturedFrames.forEach((src,idx)=>{
+    const d=document.createElement('div');d.className='thumb-item';
+    d.innerHTML=`<img src="${src}" alt="frame"/><button type="button" class="thumb-remove" data-i="${idx}">×</button>`;
+    w.appendChild(d);
+  });
+  w.querySelectorAll('.thumb-remove').forEach(btn=>{
+    btn.addEventListener('click',()=>{capturedFrames.splice(Number(btn.dataset.i),1);renderAiThumbs();});
+  });
+}
+
+async function startCamera(){
+  hideAiError();stopCamera();
+  try{
+    camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facingMode,width:{ideal:1280},height:{ideal:720}},audio:false});
+    $('cameraVideo').srcObject=camStream;
+    $('cameraWrap').classList.add('active');
+    $('cameraControlsClosed').style.display='none';
+    $('cameraControlsOpen').style.display='flex';
+  }catch(e){
+    showAiError('تعذر فتح الكاميرا. تأكدي من السماح بالوصول للكاميرا أو استخدمي خيار رفع الصور من الموبايل.');
+  }
+}
+
+function stopCamera(){
+  if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;}
+  $('cameraWrap').classList.remove('active');
+  $('scanLine').classList.remove('scanning');
+  $('cameraControlsOpen').style.display='none';
+  $('cameraControlsClosed').style.display='flex';
+}
+
+function captureVideoFrame(){
+  const v=$('cameraVideo'),c=document.createElement('canvas'),maxDim=768;
+  let w=v.videoWidth||640,h=v.videoHeight||480;
+  if(w>maxDim||h>maxDim){const r=Math.min(maxDim/w,maxDim/h);w=Math.round(w*r);h=Math.round(h*r);}
+  c.width=w;c.height=h;c.getContext('2d').drawImage(v,0,0,w,h);
+  return c.toDataURL('image/jpeg',0.72);
+}
+
+$('openCameraBtn').addEventListener('click',startCamera);
+$('closeCamBtn').addEventListener('click',stopCamera);
+$('switchCamBtn').addEventListener('click',()=>{facingMode=facingMode==='user'?'environment':'user';startCamera();});
+
+$('startScanBtn').addEventListener('click',async()=>{
+  const btn=$('startScanBtn');btn.disabled=true;$('scanLine').classList.add('scanning');capturedFrames=[];
+  for(let i=1;i<=3;i++){
+    $('scanStatus').textContent=`جاري المسح الضوئي... لقطة ${i} من 3`;
+    await new Promise(r=>setTimeout(r,900));
+    capturedFrames.push(captureVideoFrame());renderAiThumbs();
+  }
+  $('scanStatus').textContent='✅ تم التقاط 3 لقطات بنجاح!';
+  await new Promise(r=>setTimeout(r,600));
+  btn.disabled=false;stopCamera();
+});
+
+$('uploadTriggerBtn').addEventListener('click',()=>$('fileInput').click());
+$('fileInput').addEventListener('change',async(e)=>{
+  hideAiError();
+  const files=Array.from(e.target.files).slice(0,3-capturedFrames.length);
+  for(const file of files){
+    const url=await resizeImgFile(file,768);
+    if(capturedFrames.length<3)capturedFrames.push(url);
+  }
+  renderAiThumbs();e.target.value='';
+});
+
+function resizeImgFile(file,maxDim){
+  return new Promise(resolve=>{
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      const img=new Image();
+      img.onload=()=>{
+        let w=img.width,h=img.height;
+        if(w>maxDim||h>maxDim){const r=Math.min(maxDim/w,maxDim/h);w=Math.round(w*r);h=Math.round(h*r);}
+        const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+        resolve(c.toDataURL('image/jpeg',0.72));
+      };
+      img.src=ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+$('analyzeBtn').addEventListener('click',async()=>{
+  hideAiError();
+  const customerName=$('aiCustomerName').value.trim();
+  const customerPhone=norm($('aiCustomerPhone').value);
+  const branch=$('aiBranch').value;
+  const userNotes=$('aiUserNotes').value.trim();
+  const desiredColor=$('aiDesiredColor').value.trim();
+  const wantExtensions=$('aiWantExtensions').checked;
+  const wantProducts=$('aiWantProducts').checked;
+
+  if(!customerName||!customerPhone){
+    showAiError('من فضلك اكتبي الاسم ورقم الموبايل أولاً عشان نطلعلك رقم حجز خاص بيكي.');
+    return;
+  }
+  if(capturedFrames.length===0&&!userNotes){
+    showAiError('صوّري شعرك بالكاميرا أو ارفعي صورة (أو اكتبي وصف لحالة شعرك) عشان نقدر نحلله بدقة.');
+    return;
+  }
+
+  stopCamera();
+  $('aiFormSection').classList.add('hidden');
+  $('aiLoaderSection').classList.add('active');
+
+  try{
+    const res=await fetch(AI_ENDPOINT_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        salon_id:SALON_ID,
+        customerName,
+        customerPhone,
+        branch,
+        userNotes,
+        desiredColor,
+        wantExtensions,
+        wantProducts,
+        frames:capturedFrames
+      })
+    });
+    const data=await res.json();
+    if(!res.ok)throw new Error(data.error||'حصل خطأ أثناء التحليل، جربي تاني بعد لحظات.');
+    lastAiResponse={...data,customerName,customerPhone,branch};
+    renderAiResults(lastAiResponse);
+  }catch(err){
+    $('aiLoaderSection').classList.remove('active');
+    $('aiFormSection').classList.remove('hidden');
+    showAiError('عذراً: '+err.message);
+  }
+});
+
+function renderAiResults(data){
+  $('aiLoaderSection').classList.remove('active');
+  $('aiResultSection').classList.remove('hidden');
+  const d=data.diagnosis||{};
+  $('aiBookingBadge').textContent=data.booking_number?`رقم التشخيص والحجز: #${data.booking_number}`:'تقرير تشخيص جاهز';
+  $('resCondition').textContent=d.hair_condition||'تم فحص حالة الشعر.';
+  $('resService').textContent=d.recommended_service||'استشارة مع خبير الصالون';
+
+  if(isValidVal(d.extensions_advice)){$('extBlock').style.display='block';$('resExtensions').textContent=d.extensions_advice;}
+  else{$('extBlock').style.display='none';}
+
+  if(d.products_routine&&typeof d.products_routine==='object'&&(isValidVal(d.products_routine.loreal)||isValidVal(d.products_routine.kerastase))){
+    $('prodBlock').style.display='block';let html='';
+    if(isValidVal(d.products_routine.loreal))html+=`<div><strong>• L'Oréal Professionnel:</strong> ${esc(d.products_routine.loreal)}</div>`;
+    if(isValidVal(d.products_routine.kerastase))html+=`<div style="margin-top:6px"><strong>• Kérastase:</strong> ${esc(d.products_routine.kerastase)}</div>`;
+    $('resProducts').innerHTML=html;
+  }else{$('prodBlock').style.display='none';}
+
+  if(isValidVal(d.dye_formula)){$('dyeBlock').style.display='block';$('resDye').textContent=d.dye_formula;}
+  else{$('dyeBlock').style.display='none';}
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+$('aiWhatsappBtn').addEventListener('click',()=>{
+  if(!lastAiResponse)return;
+  const d=lastAiResponse.diagnosis||{};
+  const phone=(lastAiResponse.whatsapp||'201000000000').replace(/\D/g,'');
+  const msg=`أهلاً SENSE Salon ✨\nعملت تشخيص الشعر الذكي وحابة أحجز:\n• رقم التشخيص: #${lastAiResponse.booking_number||'-'}\n• الاسم: ${lastAiResponse.customerName}\n• الفرع: ${lastAiResponse.branch}\n• الخدمة المرشحة: ${d.recommended_service||'-'}\n`+(isValidVal(d.dye_formula)?`• الصبغة المقترحة: ${d.dye_formula}\n`:'');
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`,'_blank');
+});
+
+$('aiBookDirectBtn').addEventListener('click',()=>{
+  if(lastAiResponse){
+    const bVal=lastAiResponse.branch.includes('زايد')?'Sheikh Zayed':'Mohandessin';
+    $('bookBranch').value=bVal;
+  }
+  switchTab('tabBook',$('navBookBtn'));
+});
+
+$('aiShareCardBtn').addEventListener('click',async()=>{
+  if(!lastAiResponse)return;
+  if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+  const d=lastAiResponse.diagnosis||{};
+  const canvas=$('storyCanvas'),ctx=canvas.getContext('2d');
+  const bgGrad=ctx.createLinearGradient(0,0,1080,1920);
+  bgGrad.addColorStop(0,'#191305');bgGrad.addColorStop(0.5,'#080808');bgGrad.addColorStop(1,'#141006');
+  ctx.fillStyle=bgGrad;ctx.fillRect(0,0,1080,1920);
+  ctx.strokeStyle='#d4af37';ctx.lineWidth=6;ctx.strokeRect(55,55,970,1810);
+  ctx.textAlign='center';ctx.fillStyle='#f3d98b';ctx.font='bold 76px Georgia, serif';
+  ctx.fillText('SENSE SALON',540,230);
+  ctx.fillStyle='#d4af37';ctx.font='600 32px Cairo, sans-serif';
+  ctx.fillText('AI HAIR DIAGNOSTIC REPORT',540,295);
+  ctx.beginPath();ctx.moveTo(320,355);ctx.lineTo(760,355);ctx.strokeStyle='rgba(212,175,55,0.6)';ctx.lineWidth=3;ctx.stroke();
+  ctx.fillStyle='rgba(212,175,55,0.16)';ctx.fillRect(290,420,500,84);
+  ctx.strokeStyle='#d4af37';ctx.lineWidth=2;ctx.strokeRect(290,420,500,84);
+  ctx.fillStyle='#f3d98b';ctx.font='bold 38px Cairo, sans-serif';
+  ctx.fillText(`تشخيص رقم #${lastAiResponse.booking_number||'VIP'}`,540,475);
+  ctx.fillStyle='#ffffff';ctx.font='bold 54px Cairo, sans-serif';
+  wrapCanvasText(ctx,`“${d.share_summary||'شعرك جاهز لأفضل روتين عناية وترميم'}”`,540,680,840,82);
+  ctx.fillStyle='#141414';ctx.fillRect(120,980,840,320);
+  ctx.strokeStyle='rgba(212,175,55,0.5)';ctx.strokeRect(120,980,840,320);
+  ctx.fillStyle='#d4af37';ctx.font='bold 36px Cairo, sans-serif';
+  ctx.fillText('الخدمة المرشحة ليّ ✨',540,1060);
+  ctx.fillStyle='#ffffff';ctx.font='bold 46px Cairo, sans-serif';
+  wrapCanvasText(ctx,d.recommended_service||'Hair Treatment',540,1165,760,66);
+  ctx.fillStyle='#a8a8a8';ctx.font='600 34px Cairo, sans-serif';
+  ctx.fillText('جرّبي تشخيص شعرك المجاني بالذكاء الاصطناعي',540,1620);
+  ctx.fillStyle='#f3d98b';ctx.font='bold 38px Cairo, sans-serif';
+  ctx.fillText('المهندسين • الشيخ زايد',540,1700);
+
+  canvas.toBlob(async(blob)=>{
+    const file=new File([blob],`sense-salon-diagnosis-${lastAiResponse.booking_number||'card'}.png`,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:'تشخيص شعري من SENSE Salon',text:'نتيجة تشخيص شعري بالذكاء الاصطناعي في SENSE Salon ✨'});return;}catch(_){}
+    }
+    const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=file.name;link.click();
+  },'image/png');
+});
+
+function wrapCanvasText(ctx,text,x,y,maxWidth,lineHeight){
+  const words=String(text).split(' ');let line='',currY=y;
+  for(let i=0;i<words.length;i++){
+    const test=line+words[i]+' ';
+    if(ctx.measureText(test).width>maxWidth&&i>0){ctx.fillText(line.trim(),x,currY);line=words[i]+' ';currY+=lineHeight;}
+    else{line=test;}
+  }
+  ctx.fillText(line.trim(),x,currY);
+}
+
+$('aiRestartBtn').addEventListener('click',()=>{
+  capturedFrames=[];renderAiThumbs();
+  $('aiResultSection').classList.add('hidden');
+  $('aiFormSection').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+(async function(){
+  try{
+    $('bookDate').value=new Date().toISOString().split('T')[0];
+    if(!sb)return;
+    const sp=localStorage.getItem('sense_phone'),q=new URLSearchParams(location.search);
+    const openDiag=q.get('tab')==='diagnostic';
+    if(sp){
+      const{data:c}=await sb.from('customers').select('*').eq('phone',sp).maybeSingle();
+      if(c){currentCustomer=c;enterApp(openDiag?'tabDiagnostic':'tabWallet');}
+      else if(openDiag){enterGuestDiagnostic();}
+    }else if(openDiag){
+      enterGuestDiagnostic();
+    }
+    if(q.get('phone')&&q.get('cashier')==='1')openCashierStampModal(norm(q.get('phone')));
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
